@@ -57,9 +57,10 @@ sudo usermod -aG docker jenkins
 sudo systemctl enable jenkins
 sudo systemctl restart jenkins
 
-log "5/6 Pre-pulling the base images used by both parts"
+log "5/6 Pre-pulling the images used by the pipeline (and Assignment 2, Part I)"
 sudo docker pull mysql:8.4
 sudo docker pull node:22-alpine
+sudo docker pull markhobson/maven-chrome:jdk-21   # Assignment 3: Selenium test stage (JDK, Maven, Chrome, ChromeDriver)
 
 log "6/6 Done"
 sudo systemctl --no-pager --lines=0 status docker jenkins

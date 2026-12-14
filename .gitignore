@@ -3,3 +3,8 @@ node_modules/
 *.env
 !.env.example
 *.log
+
+# Created in the Jenkins workspace by the Selenium test stage
+selenium-tests/
+.m2/
+health.json
