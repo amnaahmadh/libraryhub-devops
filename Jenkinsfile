@@ -116,7 +116,9 @@ pipeline {
                     // Headless Chrome runs in a throw-away container attached to the application's
                     // Docker network, so it reaches the freshly deployed web container by service name.
                     // Failed tests do not stop Maven; the junit step below marks the build UNSTABLE.
-                    docker.image(env.TEST_IMAGE).inside("--network ${env.APP_NETWORK} --shm-size=1g") {
+                    // --entrypoint='' skips the image's mvn-entrypoint.sh, so Jenkins' keep-alive command
+                    // runs directly (otherwise Jenkins logs a misleading ENTRYPOINT error).
+                    docker.image(env.TEST_IMAGE).inside("--network ${env.APP_NETWORK} --shm-size=1g --entrypoint=''") {
                         dir(env.TESTS_DIR) {
                             sh '''
                                 export HOME="$WORKSPACE_TMP/home" && mkdir -p "$HOME"
